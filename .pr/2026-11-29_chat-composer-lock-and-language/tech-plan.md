@@ -783,6 +783,8 @@ State on exit: the shortcuts work on a build with the native change; Phase 11 ru
 - 2026-11-30: 1.3a and 1.3b withdrawn by the owner (A14). Signed off by the user on 2026-11-30. Item moved to completed. Left outside it: a Conclave
   member's check, the web follow-up proposal, a test run without the local Chaos changes.
 
+- 2026-11-30: reviewed (pr-review.md, READY) and packaged for PR on 2026-11-30; 7bb31da (swipe and focus hooks out of render, lint fixes) came after sign-off.
+
 ## Plan sign-off
 - [x] Every phase above is ticked (work, sign-off and heading boxes)
 - [x] `node scripts/check-doc-impact.mjs <item folder>` reports 0 unresolved (both repositories)

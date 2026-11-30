@@ -44,6 +44,6 @@ Web players (no message or timer reaching the main menu; Conclave members' lines
 
 ## Related
 
-- `.ai-plans-completed/2026-11-29_chat-composer-lock-and-language/` (game facts in `item.md`; amendments A13, A14).
+- `.pr/2026-11-29_chat-composer-lock-and-language/` (game facts in `item.md`; amendments A13, A14).
 - Mobile: `features/chat/chat-session.ts`, `features/connection/session-gate.ts`, `features/chat/chat-classifier.ts`, `features/chat/chat-display-text.ts`.
 - Edge cases: CONNLIFE-04 (`docs/standards/edge-cases/connection-lifecycle.md`).

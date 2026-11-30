@@ -38,5 +38,5 @@ Players who turned GMCP off, also by accident.
 
 ## Related
 
-- `.ai-plans-completed/2026-11-29_chat-composer-lock-and-language/` (CONNLIFE-04, amendments A1 and A14, finding F12 for the strip).
+- `.pr/2026-11-29_chat-composer-lock-and-language/` (CONNLIFE-04, amendments A1 and A14, finding F12 for the strip).
 - Mobile: `components/chat/ChatComposer.tsx`, `features/connection/session-gate.ts`, `app/(tabs)/explore.tsx`.

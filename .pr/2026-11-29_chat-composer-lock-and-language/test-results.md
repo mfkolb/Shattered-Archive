@@ -278,12 +278,14 @@ Docs: `MOB: docs/features/chat.md` (Channel keys, tests) · Help, `app/(tabs)/ex
 Doc impact: 0 unresolved after the line above.
 Skipped verification: none (12.6 deferred to 11.3, not skipped).
 
-## Phase 11 — Full checks, docs sweep, device pass (2026-11-29, in progress)
+## Phase 11 — Full checks, docs sweep, device pass (2026-11-29 to 2026-11-30)
 11.1: the Phase 12 exit gate ran after the last code change of the plan: typecheck OK · lint 0 errors · 197/197 suites, 3323 passed, 3 skipped ·
 coverage 100/100/100/100 for every file this plan added (per-phase records above). Kotlin: `:system-ui:compileReleaseKotlin` OK.
 11.2: W1-W4 After diagrams copied to `MOB: docs/features/chat.md` ("Workflows"), W1 and W3 corrected for `/speak` (A11); every backticked
 `.ts`/`.tsx`/`.kt` name in the doc exists (the one `apps/game-client/...` path is in the ShatteredArchive repo and exists there).
-11.3: Chaos release APK built (`pnpm build:apk:chaos:release`, BUILD SUCCESSFUL); installed on the owner's phone (2026-11-29, adb install -r, Success); owner testing pending.
+11.3: Chaos release APK built (`pnpm build:apk:chaos:release`, BUILD SUCCESSFUL); installed on the owner's phone (2026-11-29). Nine builds followed; findings F1-F17 fixed and confirmed by the owner
+(`signoff-findings.md`), who also confirmed the main menu, `/speak`, languages, the lock and the Chat keys. 11.4: proposal
+`2026-11-30_web-session-gate-quit-to-menu`.
 
 ## Phase 12, extended: Alt+L for the lock (2026-11-30, A12)
 Results: typecheck OK, lint 0 errors, Kotlin `:system-ui:compileReleaseKotlin` BUILD SUCCESSFUL, full suite 197/197 suites, 3372 passed, 3 skipped,
@@ -295,3 +297,17 @@ Results: typecheck OK, lint 0 errors, full suite 197/197 suites, 3383 passed, 3 
 `chat-display-text.ts`, `ChatComposer.tsx` 100/100/100/100; `chat-channels.ts` line 159 and `chat-classifier.ts` lines 38, 78 and 93 are older.
 Tests: `chat-channels-test.ts`, `chat-classifier-test.ts`, `chat-display-text-test.ts`, `chat-language-test.ts`, `chat-membership-test.ts`,
 `chat-send-test.ts`, `ChatComposer-test.tsx`. Not verified on a Conclave character.
+
+## Final state (2026-11-30)
+Mobile `feature/responsive-channel-chat` @ 7bb31da, plus two test files added by the review and not committed when this was written.
+Type-check clean · lint: `expo lint` 0 errors (it covers part of the app), eslint on the changed `.ts`/`.tsx` files 0 errors · Kotlin
+`:system-ui:compileReleaseKotlin` BUILD SUCCESSFUL · Chaos release APK built · full suite 198/198 suites, 3386 passed, 3 skipped (12 of them exist only
+in the local tree) · coverage: every added statement and branch since d332842 executed.
+Clean checkout of 8ad1278 without local changes: 195/195 suites with LF fixtures; on a Windows checkout 8 tests of
+`withFmtConstevalFix-test.js` fail on line endings (a file this work does not touch).
+Not verified: Conclave (no member has tried it), the swipe and focus refactor (7bb31da) on a device, iOS, a store (non-Chaos) build.
+
+Final showcase screenshots (shipped with the PR; the owner's phone, from mobile PR 15): `showcase_01_portrait-main-menu.png`,
+`showcase_02_landscape-sidebar.png`, `showcase_03_whisper-channel.png`, `showcase_04_speaking-language.png`, `showcase_05_chat-settings.png`,
+`showcase_06_channel-list.png`, `showcase_07_send-to-reasons.png` (cropped: another player's line was above the sheet).
+Incremental screenshots (progress, git-ignored): none.
