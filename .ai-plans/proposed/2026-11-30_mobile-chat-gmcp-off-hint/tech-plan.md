@@ -238,7 +238,8 @@ State on exit: ready for the owner's sign-off.
 
 ## Plan amendments
 
-(none)
+- **A1 (2026-11-30, Phase 2, minor).** The Help correction of step 2.6 (where the reason is shown) is done in PR 15 by its second review. 2.6 adds only the GMCP
+  sentence; `explore.tsx` lines and `components/chat/.annotated` are to be re-read first.
 
 ## Progress log
 

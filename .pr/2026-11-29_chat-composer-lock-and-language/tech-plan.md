@@ -784,6 +784,7 @@ State on exit: the shortcuts work on a build with the native change; Phase 11 ru
   member's check, the web follow-up proposal, a test run without the local Chaos changes.
 
 - 2026-11-30: reviewed (pr-review.md, READY) and packaged for PR on 2026-11-30; 7bb31da (swipe and focus hooks out of render, lint fixes) came after sign-off.
+- 2026-11-30: reviewed again at 1e8aff2 (pr-review.md, READY after two text fixes) and packaged for PR again; PR_BODY.md is now the text of mobile pull request 15.
 
 ## Plan sign-off
 - [x] Every phase above is ticked (work, sign-off and heading boxes)

@@ -1,67 +1,75 @@
 # PR review: Chat composer destination lock and spoken-language support
 
-Item: 2026-11-29_chat-composer-lock-and-language · Base: d332842 (mobile, the item's start; its PR base is `release/develop`) · Reviewed: 2026-11-30 @ 7bb31da plus the two test files below, not committed (mobile `feature/responsive-channel-chat`) · Verdict: READY
+Item: 2026-11-29_chat-composer-lock-and-language · Base: d332842 (mobile, the item's start; its PR base is `release/develop`) · Reviewed: 2026-11-30 @ 1e8aff2 plus the text fixes of findings 1 and 3, committed as 2bbc851 (mobile `feature/responsive-channel-chat`) · Verdict: READY
 
-The code is in ShatteredArchive-Mobile-Apps. This repository holds the item, docs/standards changes and proposals only.
+Second review. The first (READY @ 7bb31da, in the git history of this file) came before the code review, F18 and F19. Checks were run again on everything;
+the source diff 7bb31da..1e8aff2 was read in full, the older part was not re-read. The code is in ShatteredArchive-Mobile-Apps.
 
 ## Check results
 
 | Check | Command | Result |
 |---|---|---|
-| Lint | eslint on the 48 changed `.ts`/`.tsx` files | 0 errors. 120 warnings, mostly `import/first` (93) and `no-require-imports` (21) in jest.mock test files; not separated into old and new lines |
+| Lint | eslint on the 52 changed `.ts`/`.tsx` files | 0 errors, 127 warnings (120 in the first review; old and new lines not separated) |
 | Format | the package has no `format` script | not run: none |
 | Type-check | `tsc --noEmit` | clean |
-| Build | Chaos release APK, built 2026-11-30 from the same source files | BUILD SUCCESSFUL (a local edition, not the store build) |
-| Tests | `pnpm --dir dsl-client test --runInBand` | 198/198 suites, 3386 passed, 3 skipped (re-run after the fixes). Includes 12 tests that exist only in the local working tree. A clean checkout of 8ad1278 (the commit before the last) passed 195/195 with LF fixtures; on a Windows checkout 8 tests of `withFmtConstevalFix-test.js` fail on line endings, a file this work does not touch |
-| Coverage of added lines | jest coverage against `git diff -U0 d332842..HEAD` | all added code covered (after the fixes) |
+| Build | release APK of the local edition, built 2026-11-30 17:20, after the last source edit (17:10); its bundle holds the F19 text | BUILD SUCCESSFUL then (not the store build); not rebuilt for this review. No Kotlin change since 8ad1278 |
+| Tests | full jest suite, `--runInBand` | 198/198 suites, 3418 passed, 3 skipped (the working tree also holds local files that are not in the branch, with tests of their own) |
+| Coverage of added lines | jest coverage against `git diff -U0 d332842..HEAD` | all added code covered, 27 of 27 changed source files. `app/(tabs)/` needs a glob without parentheses (`app/*tabs*/`), or jest leaves it out of the report unnoticed |
+| Branch | against the remote | 0 behind `release/develop` and `main`; pushed, with the text fixes (2bbc851) |
+| Doc impact | `check-doc-impact.mjs` | 0 unresolved |
 
 ## Findings
 
-Blocking (all fixed on 2026-11-30)
-1. FIXED (`modules/system-ui/__tests__/chat-shortcut-test.ts`). `modules/system-ui/index.ts:69-73` (coverage): `addChatShortcutListener`, the conversion of the native event (Alt+L, direction, unread) has no test; its callers mock the module. Fix: a test with `requireOptionalNativeModule` mocked, asserting each conversion and the no-module case.
-2. FIXED. `test-results.md` (work-item completeness): the Phase 11 block says "in progress" and there is no Final state block. Fix: finish the block and add Final state from this review's results.
-3. FIXED (seven shots from the owner's mobile PR, one cropped to remove a player's name). `screenshots/showcase/` was empty (UI work needs showcase shots). The owner has phone screenshots; any used must not show character names (data classification).
+Blocking (both fixed on 2026-11-30; type-check, lint of the file, full suite and doc impact re-run: same results)
+1. FIXED. `app/(tabs)/explore.tsx:64` · end-user documentation must match the behaviour · Help says "If Send is greyed out, the line under the box says why." Since F12 the reason is in the empty box, or on the strip above it once there is text. Fix: say that.
+2. FIXED. `test-results.md` · work-item completeness · the code-review block says "Not committed" and 3408 tests, there is no block for F18 and F19, and Final state describes 7bb31da. Fix: add the block and bring Final state to 1e8aff2.
 
 Non-blocking
-4. FIXED (`speaking-language-store-test.ts`). `features/chat/speaking-language-store.ts:162`: one uncovered added statement.
-5. The plan's edge-case files do not include `unread-indicators.md` (the own-line change affects unread) or `pointer-interaction.md` (the swipe hook refactor of 7bb31da), and 7bb31da itself is not in the plan. See Edge-case coverage.
-6. The web copies of `chat-classifier.ts` and `chat-display-text.ts` are now behind; their comments say the copies change together. Owner decision A13, captured in `2026-11-30_web-session-gate-quit-to-menu`.
-7. `docs/features/chat.md` workflow diagrams do not show that a partial channel word alone switches on Send (F15).
-8. Not verified on a device: Conclave (no member). The swipe and focus refactor of 7bb31da was checked by the owner on 2026-11-30.
+3. FIXED. `components/chat/.annotated:10` says "a hint under the field says why Send is disabled"; same cause as 1.
+4. `summary.md` and `PR_BODY.md` describe the state before the code review (F1-F17, 3386 tests, two files not committed). `/pr-package` refreshes them.
+5. The plan has no amendment for the code-review fixes, F18 and F19, nor `pointer-interaction.md` / `unread-indicators.md` among its edge-case files. `signoff-findings.md` and this review hold the record.
+6. `features/chat/speak-command.ts:26` is over 160 characters. No standard sets a limit and lint passes.
+7. Not verified on a device: Conclave (no member), languages after a login with GMCP off (tests only), iOS.
+8. The web copies of `chat-classifier.ts` and `chat-display-text.ts` are behind (owner decision A13, proposal `2026-11-30_web-session-gate-quit-to-menu`).
+
+No Personal or Restricted values found in the mobile diff or in this folder's documents (search for addresses, device ids, user paths, keys, local-edition names). The screenshots were not looked at again; they are unchanged since the first review.
 
 ## Standards coverage
 
-TypeScript/TSX: `docs/standards/typescript.md` (mobile section). No `any` added outside tests; new modules are kebab-case in `features/<area>/`, components PascalCase; storage failures log one fixed-message `console.warn` with no user text; no network calls or new dependencies. Kotlin has no standards file (one native file changed): MISSING, the owner's to define.
+TypeScript/TSX: `docs/standards/typescript.md` (mobile section): no `any` added outside tests, no network call, no new dependency, the two added `console.warn` calls have fixed messages. Kotlin: MISSING (one native file, unchanged since the first review); the owner's to define.
 
 ## Edge-case coverage
 
+Triggered by 7bb31da..1e8aff2; the first review's rows stand for the rest.
+
 | Catalog file | Triggered | Proof |
 |---|---|---|
-| message-composers | COMPOSE-01 to 06 | `ChatComposer-test.tsx`, `ChatComposer-language-test.tsx` |
-| connection-lifecycle | CONNLIFE-04 | `session-gate-test.ts`, `ChatComposer-test.tsx`; owner's device check |
-| command-templates | CMDTPL-02, 03 | `speak-command-test.ts` |
-| mobile-screen-insets | INSET-03 | `ChatRow-test.tsx`, `ChatComposer-test.tsx` |
-| game-data-privacy | PRIVNAME-01 | placeholders in tests; hashed storage key test in `speaking-language-store-test.ts` |
-| unread-indicators | UNREAD-01, 02 (own lines) | own-line rule: `chat-display-text-test.ts`. Not listed in the plan |
-| pointer-interaction | POINTER-04 (swipe) | existing `useChannelSwipe-test.ts` passes unchanged; owner's device check of 7bb31da, 2026-11-30 |
+| message-composers | COMPOSE-01, 06 (F19: pick over a channel word) | `ChatComposer-test.tsx`, `chat-view-store-test.ts`; owner's device check |
+| message-composers | COMPOSE-03 (stale reasons, language sheet reason) | `ChatComposer-test.tsx`, `ChatComposer-language-test.tsx` |
+| connection-lifecycle | CONNLIFE-02, 04 (`speak` at the menu, waits and refusal dropped) | `speak-command-test.ts`, `session-gate-test.ts`, `ChatComposer-language-test.tsx` |
+| command-templates | CMDTPL-03 (list and change waits apart) | `speak-command-test.ts`, `script-engine-session-events-test.ts` |
+| web-to-app-port | PORT-02 (two settings saves), PORT-03 (recipient, languages on the quit line) | `chat-settings-storage-test.ts`, `chat-view-store-test.ts`, `speaking-language-store-test.ts` |
+| pointer-interaction | POINTER-04 (interrupted swipe) | `useChannelSwipe-test.ts`; owner's device check |
+| pointer-interaction | POINTER-05 (F18: rows stay, list placed once per opening) | `ChatComposer-language-test.tsx`; owner's device check |
 
-Classifiers added by the work: CONNLIFE-04, COMPOSE-06, CMDTPL-03, INSET-03 (owner-approved). The README index row of the last was updated. Other classifiers were not re-derived here.
+Classifiers added by the work: CONNLIFE-04, COMPOSE-06, CMDTPL-03, INSET-03 (owner-approved). Proposed by this review: none.
 
-## PR template readiness (`.github/PULL_REQUEST_TEMPLATE.md`)
+## PR template readiness (`.github/PULL_REQUEST_TEMPLATE.md`; the mobile repository has no template)
 
 | Section | State |
 |---|---|
-| Summary, Motivation and Context, Additional Notes | Answerable (item.md, tech-plan.md) |
-| Type of Change | Answerable: feature, docs |
-| How Has This Been Tested | Unit tests: Answerable. Manual: Answerable, the owner's device findings F1-F17 and the 7bb31da check. Integration: none |
-| I ran `pnpm lint` | Answerable: 0 errors; it covers part of the app, so the changed files were also linted directly (0 errors) |
+| Summary, Type of Change, Motivation and Context, Additional Notes | Answerable (item.md, tech-plan.md, signoff-findings.md) |
+| How Has This Been Tested | Unit: Answerable. Manual: Answerable, F1-F19 confirmed by the owner on an Android phone. Integration: none |
+| Follows the coding standards | Answerable (TypeScript); Kotlin has no standard |
+| I ran `pnpm lint` | Answerable: changed files linted directly, 0 errors (`expo lint` re-run when packaging: 0 errors; over the whole branch one error, `chat-store.ts:66`, also on `main`) |
 | I ran `pnpm test` (including coverage) | Answerable |
-| I ran `pnpm build` | Gap this review does not close: only the local Chaos edition was built, not the store build |
+| I ran `pnpm build` | Gap this review does not close: only the local edition was built |
 | I ran `pnpm typecheck` | Answerable: `tsc --noEmit`; the package has no such script |
-| Tests added, documentation updated | Answerable |
-| Targets `release/dev` | Not for the mobile code (`release/develop`). True of PR 195 here, which holds documents only |
-| Breaking Changes | Answerable: storage keys are additive (`chat:settings`, `chat:languages:*`); no route or dependency change |
+| Tests added | Answerable |
+| Documentation updated | Answerable (findings 1 and 3 fixed) |
+| Targets `release/dev` | Not for the mobile code (`release/develop`) |
+| Breaking Changes | Answerable: none; storage keys are additive, no route or dependency change |
 
 ## Not run
 
-Format (no script); integration tests (none); iOS; a store (non-Chaos) build; `/code-review`.
+Format (no script); integration tests (none); a new build; iOS; a store build; the pull request's own CI and reviews (no GitHub CLI or connector here).

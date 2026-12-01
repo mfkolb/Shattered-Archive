@@ -299,14 +299,17 @@ Tests: `chat-channels-test.ts`, `chat-classifier-test.ts`, `chat-display-text-te
 `chat-send-test.ts`, `ChatComposer-test.tsx`. Not verified on a Conclave character.
 
 ## Final state (2026-11-30)
-Mobile `feature/responsive-channel-chat` @ 7bb31da, plus two test files added by the review and not committed when this was written.
-Type-check clean · lint: `expo lint` 0 errors (it covers part of the app), eslint on the changed `.ts`/`.tsx` files 0 errors · Kotlin
-`:system-ui:compileReleaseKotlin` BUILD SUCCESSFUL · Chaos release APK built · full suite 198/198 suites, 3386 passed, 3 skipped (12 of them exist only
-in the local tree) · coverage: every added statement and branch since d332842 executed.
+Brought up to date for the second review: mobile `feature/responsive-channel-chat` @ 1e8aff2, plus the Help line and index note that review asked for
+(text only, committed as 2bbc851). The first review's numbers (7bb31da: 3386 passed) are in the git history of this file.
+Type-check clean · lint: eslint on the 52 changed `.ts`/`.tsx` files 0 errors (`expo lint` last run at 7bb31da, 0 errors) · Kotlin
+`:system-ui:compileReleaseKotlin` BUILD SUCCESSFUL at 8ad1278, no Kotlin change since · release APK of the local edition built 2026-11-30 17:20, after the
+last source edit of 1e8aff2 · full suite 198/198 suites, 3418 passed, 3 skipped (some exist only in the local tree) · coverage: every added statement
+and branch since d332842 executed, in all 27 changed source files.
 Clean checkout of 8ad1278 without local changes: 195/195 suites with LF fixtures; on a Windows checkout 8 tests of
 `withFmtConstevalFix-test.js` fail on line endings (a file this work does not touch).
 The swipe and focus refactor (7bb31da) was tried on the owner's phone on 2026-11-30: successful.
-Not verified: Conclave (no member has tried it), iOS, a store (non-Chaos) build.
+Findings F1-F19 are confirmed by the owner on the phone (`signoff-findings.md`).
+Not verified: Conclave (no member has tried it), languages after a login with GMCP off (tests only), iOS, a store build.
 
 Final showcase screenshots (shipped with the PR; the owner's phone, from mobile PR 15): `showcase_01_portrait-main-menu.png`,
 `showcase_02_landscape-sidebar.png`, `showcase_03_whisper-channel.png`, `showcase_04_speaking-language.png`, `showcase_05_chat-settings.png`,
@@ -316,7 +319,18 @@ Incremental screenshots (progress, git-ignored): none.
 ## Code review of mobile PR 15 (2026-11-30, after packaging)
 Ten findings (`/code-review`), all fixed with a test each, plus one the owner spotted: with GMCP off in the game, nothing cleared the languages learned
 in memory or the Tell recipient on the quit line, so the next character could inherit them. Type-check clean, lint 0 errors on the changed files, full
-suite 198/198 suites, 3408 passed, 3 skipped. Not committed when this was written.
+suite 198/198 suites, 3408 passed, 3 skipped. Committed in 1e8aff2, with F18 and F19.
 Owner's check on the phone (build of 2026-11-30 16:50): `/speak` at the main menu, Show all then a quick pick, one change at a time, the Tell recipient
 after quitting, the scroll place and a quick second swipe: fixed. Old error strips: no issue seen. Two settings saved at once: not reproducible by hand,
 covered by tests. The GMCP-off case was not reported on.
+
+## F18 and F19 (2026-11-30, after the code review)
+F18: the language list keeps its order when the language changes and opens at the current one. F19: a channel picked on the chip wins over a channel word at
+the start of the draft; a slash word stays a command and the strip says to remove it.
+Results: type-check clean, lint 0 errors, full suite 198/198 suites, 3418 passed, 3 skipped, all added code covered.
+Tests: `ChatComposer-language-test.tsx`, `chat-view-store-test.ts`, `ChatComposer-test.tsx`. Docs: `docs/features/chat.md`, Help, indexes.
+Both confirmed by the owner on the phone, 2026-11-30.
+
+## Second pull request review (2026-11-30)
+Help and `components/chat/.annotated` still said the reason is under the box or field (it moved with F12): corrected, text only.
+Skipped verification: no test for a Help sentence (trivial: text only).
