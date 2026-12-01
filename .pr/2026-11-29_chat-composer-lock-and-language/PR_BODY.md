@@ -103,23 +103,9 @@ Add any additional context, screenshots, or references here.
 
 ### Screenshots
 
-**The main menu, sending off with the reason**
-<!-- drag screenshots/showcase/showcase_01_portrait-main-menu.png here -->
+| | | |
+|---|---|---|
+| <a href="https://github.com/user-attachments/assets/4ae86452-5d63-40ce-821e-221cbadbc054"><img width="240" alt="Chat settings" src="https://github.com/user-attachments/assets/4ae86452-5d63-40ce-821e-221cbadbc054" /></a> | <a href="https://github.com/user-attachments/assets/8de94bb3-13c3-4913-a722-db8e25e3da83"><img width="240" alt="Channel list" src="https://github.com/user-attachments/assets/8de94bb3-13c3-4913-a722-db8e25e3da83" /></a> | <a href="https://github.com/user-attachments/assets/b75127ed-b6b8-4cda-9de5-2541779131d0"><img width="240" alt="Speaking language list" src="https://github.com/user-attachments/assets/b75127ed-b6b8-4cda-9de5-2541779131d0" /></a> |
+| <a href="https://github.com/user-attachments/assets/e1c99bd4-847f-4b9c-a32a-c73d52385734"><img width="240" alt="Send list with reasons" src="https://github.com/user-attachments/assets/e1c99bd4-847f-4b9c-a32a-c73d52385734" /></a> | <a href="https://github.com/user-attachments/assets/d338fc4b-f5e0-4d3a-8b9a-c0d4e65422cd"><img width="240" alt="Say channel at the main menu" src="https://github.com/user-attachments/assets/d338fc4b-f5e0-4d3a-8b9a-c0d4e65422cd" /></a> | <a href="https://github.com/user-attachments/assets/694dd0bb-27a3-4d4b-bcfd-5727ae669940"><img width="240" alt="Whisper channel at the main menu" src="https://github.com/user-attachments/assets/694dd0bb-27a3-4d4b-bcfd-5727ae669940" /></a> |
 
-**Landscape, with the channel sidebar**
-<!-- drag screenshots/showcase/showcase_02_landscape-sidebar.png here -->
-
-**A channel with a language tag**
-<!-- drag screenshots/showcase/showcase_03_whisper-channel.png here -->
-
-**The language list**
-<!-- drag screenshots/showcase/showcase_04_speaking-language.png here -->
-
-**Chat settings**
-<!-- drag screenshots/showcase/showcase_05_chat-settings.png here -->
-
-**The channel list**
-<!-- drag screenshots/showcase/showcase_06_channel-list.png here -->
-
-**The send list with reasons**
-<!-- drag screenshots/showcase/showcase_07_send-to-reasons.png here -->
+<a href="https://github.com/user-attachments/assets/0f81851f-4adb-4437-b100-b8c29e6d5b3a"><img width="720" alt="Landscape with the channel sidebar" src="https://github.com/user-attachments/assets/0f81851f-4adb-4437-b100-b8c29e6d5b3a" /></a>
