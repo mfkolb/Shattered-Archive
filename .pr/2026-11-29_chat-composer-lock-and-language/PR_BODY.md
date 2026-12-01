@@ -69,7 +69,7 @@ If yes, please describe the impact and any required migration steps:
 Add any additional context, screenshots, or references here.
 
 - The work-item package is `.pr/2026-11-29_chat-composer-lock-and-language/`: `summary.md`, the plan, test results, findings, review and screenshots.
-- Not verified: Conclave (no member has tried it), the last swipe and focus refactor on a device, iOS.
+- Not verified: Conclave (no member has tried it), iOS.
 - The web client's copies of the chat classifier and display text are behind the mobile ones; a follow-up is proposed.
 
 ### Screenshots

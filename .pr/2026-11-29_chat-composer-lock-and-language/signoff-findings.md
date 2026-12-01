@@ -119,3 +119,17 @@ Eighth build (F1-F16, with kingdom and okingdom) installed on the owner's phone 
 - **Tests:** `ChatComposer-language-test.tsx` (+1, 3 updated). Widths are not measured in tests.
 
 Ninth build (F1-F17, Alt+L, Conclave) installed on the owner's phone 2026-11-30 (adb install -r, Success); F13 and F16 confirmed by the owner; F17 and Alt+L confirmed by the owner, Conclave needs a member.
+
+## F18 — The current language jumps to the top of the list (changed 2026-11-30, not checked on the phone)
+
+- **Seen:** picking languages quickly, the current one moved up the list. It was planned that way (Common, current, the rest).
+- **Fix (owner, after asking about HIG):** Common first, then the game's order; only the mark moves. A long list opens at the current language.
+- **Tests:** `ChatComposer-language-test.tsx` (+2, 1 updated).
+
+## F19 — Picking a channel on the chip does nothing while the draft starts with another one (changed 2026-11-30, not checked on the phone)
+
+- **Seen:** with `thaxanos` in the box and its warning, picking OOC on the chip leaves Thaxanos shown.
+- **Owner decision:** the pick wins. The chip shows it and the draft goes there exactly as typed while it still starts with that word; a slash word keeps its
+  command and the strip says to remove it.
+- **Note:** `thaxanos secret` after picking OOC goes to OOC as typed; that is what is shown and chosen.
+- **Tests:** `chat-view-store-test.ts` (+2), `ChatComposer-test.tsx` (+6).

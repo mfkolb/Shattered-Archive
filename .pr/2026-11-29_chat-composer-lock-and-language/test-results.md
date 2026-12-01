@@ -305,9 +305,18 @@ Type-check clean · lint: `expo lint` 0 errors (it covers part of the app), esli
 in the local tree) · coverage: every added statement and branch since d332842 executed.
 Clean checkout of 8ad1278 without local changes: 195/195 suites with LF fixtures; on a Windows checkout 8 tests of
 `withFmtConstevalFix-test.js` fail on line endings (a file this work does not touch).
-Not verified: Conclave (no member has tried it), the swipe and focus refactor (7bb31da) on a device, iOS, a store (non-Chaos) build.
+The swipe and focus refactor (7bb31da) was tried on the owner's phone on 2026-11-30: successful.
+Not verified: Conclave (no member has tried it), iOS, a store (non-Chaos) build.
 
 Final showcase screenshots (shipped with the PR; the owner's phone, from mobile PR 15): `showcase_01_portrait-main-menu.png`,
 `showcase_02_landscape-sidebar.png`, `showcase_03_whisper-channel.png`, `showcase_04_speaking-language.png`, `showcase_05_chat-settings.png`,
 `showcase_06_channel-list.png`, `showcase_07_send-to-reasons.png` (cropped: another player's line was above the sheet).
 Incremental screenshots (progress, git-ignored): none.
+
+## Code review of mobile PR 15 (2026-11-30, after packaging)
+Ten findings (`/code-review`), all fixed with a test each, plus one the owner spotted: with GMCP off in the game, nothing cleared the languages learned
+in memory or the Tell recipient on the quit line, so the next character could inherit them. Type-check clean, lint 0 errors on the changed files, full
+suite 198/198 suites, 3408 passed, 3 skipped. Not committed when this was written.
+Owner's check on the phone (build of 2026-11-30 16:50): `/speak` at the main menu, Show all then a quick pick, one change at a time, the Tell recipient
+after quitting, the scroll place and a quick second swipe: fixed. Old error strips: no issue seen. Two settings saved at once: not reproducible by hand,
+covered by tests. The GMCP-off case was not reported on.

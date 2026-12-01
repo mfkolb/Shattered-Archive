@@ -40,6 +40,7 @@ Every statement and branch added since d332842 is executed, in all changed sourc
 - `showcase_07_send-to-reasons.png`: the send list with reasons (cropped to remove another player's line)
 
 ## Skipped or open
-- Not verified: Conclave (no member has tried it), the swipe and focus refactor (7bb31da) on a device, iOS, a store build.
+- The swipe and focus refactor (7bb31da) was tried on the owner's phone on 2026-11-30: successful.
+- Not verified: Conclave (no member has tried it), iOS, a store build.
 - The web copies of the chat classifier and display text are behind; proposal `2026-11-30_web-session-gate-quit-to-menu`.
 - Other open items: `pr-review.md`, non-blocking findings.

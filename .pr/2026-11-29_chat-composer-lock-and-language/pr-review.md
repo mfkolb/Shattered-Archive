@@ -27,7 +27,7 @@ Non-blocking
 5. The plan's edge-case files do not include `unread-indicators.md` (the own-line change affects unread) or `pointer-interaction.md` (the swipe hook refactor of 7bb31da), and 7bb31da itself is not in the plan. See Edge-case coverage.
 6. The web copies of `chat-classifier.ts` and `chat-display-text.ts` are now behind; their comments say the copies change together. Owner decision A13, captured in `2026-11-30_web-session-gate-quit-to-menu`.
 7. `docs/features/chat.md` workflow diagrams do not show that a partial channel word alone switches on Send (F15).
-8. Not verified on a device: Conclave (no member), the swipe and focus refactor of 7bb31da.
+8. Not verified on a device: Conclave (no member). The swipe and focus refactor of 7bb31da was checked by the owner on 2026-11-30.
 
 ## Standards coverage
 
@@ -43,7 +43,7 @@ TypeScript/TSX: `docs/standards/typescript.md` (mobile section). No `any` added 
 | mobile-screen-insets | INSET-03 | `ChatRow-test.tsx`, `ChatComposer-test.tsx` |
 | game-data-privacy | PRIVNAME-01 | placeholders in tests; hashed storage key test in `speaking-language-store-test.ts` |
 | unread-indicators | UNREAD-01, 02 (own lines) | own-line rule: `chat-display-text-test.ts`. Not listed in the plan |
-| pointer-interaction | POINTER-04 (swipe) | existing `useChannelSwipe-test.ts` passes unchanged; no device check after 7bb31da |
+| pointer-interaction | POINTER-04 (swipe) | existing `useChannelSwipe-test.ts` passes unchanged; owner's device check of 7bb31da, 2026-11-30 |
 
 Classifiers added by the work: CONNLIFE-04, COMPOSE-06, CMDTPL-03, INSET-03 (owner-approved). The README index row of the last was updated. Other classifiers were not re-derived here.
 
@@ -53,7 +53,7 @@ Classifiers added by the work: CONNLIFE-04, COMPOSE-06, CMDTPL-03, INSET-03 (own
 |---|---|
 | Summary, Motivation and Context, Additional Notes | Answerable (item.md, tech-plan.md) |
 | Type of Change | Answerable: feature, docs |
-| How Has This Been Tested | Unit tests: Answerable. Manual: the owner's device findings F1-F17; Gap for 7bb31da. Integration: none |
+| How Has This Been Tested | Unit tests: Answerable. Manual: Answerable, the owner's device findings F1-F17 and the 7bb31da check. Integration: none |
 | I ran `pnpm lint` | Answerable: 0 errors; it covers part of the app, so the changed files were also linted directly (0 errors) |
 | I ran `pnpm test` (including coverage) | Answerable |
 | I ran `pnpm build` | Gap this review does not close: only the local Chaos edition was built, not the store build |
