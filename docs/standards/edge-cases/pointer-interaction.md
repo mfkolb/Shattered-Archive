@@ -1,7 +1,7 @@
 ---
 topic: "Pointer interaction on a draggable, zoomable surface: pan, zoom, drag, click targets inside it"
 prefix: POINTER
-applies-when: "pan, zoom, drag, drag to move, resize handle, pointer events, setPointerCapture, wheel, canvas or SVG viewer, map viewer, clickable elements inside a draggable surface, floating window, swipe between views over a scrolling list, PanResponder"
+applies-when: "pan, zoom, drag, drag to move, resize handle, pointer events, setPointerCapture, wheel, canvas or SVG viewer, map viewer, clickable elements inside a draggable surface, floating window, swipe between views over a scrolling list, PanResponder, onScrollBeginDrag, onScrollEndDrag, gesture handler cancels the list"
 ---
 
 ### POINTER-01 Capturing the pointer on press makes the click go to the surface instead of the element that was clicked
@@ -38,3 +38,10 @@ applies-when: "pan, zoom, drag, drag to move, resize handle, pointer events, set
 - Required behaviour: scroll only when the selected item is partly or fully out of view, and only as far as needed to show it with part of its neighbour on that side; an item already in view never moves the row.
 - Verify: a test with the item already in view asserts no scroll call; one with it out of view asserts the minimal offset (item plus part of the neighbour).
 - Origin: 2026-11-28_responsive-channel-chat-redesign (user sign-off pass, finding F9)
+
+### POINTER-06 A gesture that claims a scrolling list's touch leaves the list's drag open
+- Applies when: a gesture (a swipe between views, a pan, a drawer) can take over a touch that a React Native ScrollView or FlatList has already started dragging, and the screen keeps state from `onScrollBeginDrag` / `onScrollEndDrag` ("the player has the list", "not at the bottom", a pending restore given up).
+- Edge case: on Android the scroll view reports a drag's end only when the finger lifts (`ReactScrollView`, `ACTION_UP`). When the gesture claims the touch the list gets a cancel and no `onScrollEndDrag`, so whatever `onScrollBeginDrag` set is never undone. On a quick swipe no `onScroll` arrives in between either, so the list that was following the bottom is saved as scrolled up. Unit tests that always fire begin and end in pairs never see it.
+- Required behaviour: keep the state from before the drag when it begins; on the paths that end the list while a drag is still open (a view change, an unmount), use that state instead of the half-dragged one. A drag that ended normally is unaffected.
+- Verify: a test begins a drag, then ends the view through the gesture without an `onScrollEndDrag`, and asserts the pre-drag state is what is kept (at the bottom stays at the bottom; a scrolled-up place keeps its row); a second with begin, scroll and end before the switch asserts the live state.
+- Origin: 2026-12-21_mobile-chat-remember-scroll-per-tab

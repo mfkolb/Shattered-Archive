@@ -53,8 +53,8 @@ Skills read this table to choose files; keep it current whenever a file is added
 | [world-map-identity.md](world-map-identity.md) | MAPID | building a room/area/world map from observations: identity, fixtures, transient contents, baselines |
 | [admin-tooling.md](admin-tooling.md) | ADMIN | admin or operator tools that issue privileged commands: command catalogs, destructive and bulk commands, confirmation, showing results |
 | [shared-event-bus.md](shared-event-bus.md) | EVENTBUS | subscribing to events on the shared dispatcher (`ListenEvent`, `DispatchEvent`, `game:remote-server:*`): listener keys, replaced listeners, hot reload |
-| [pointer-interaction.md](pointer-interaction.md) | POINTER | a surface that pans, zooms or drags (map, canvas, floating window) with clickable children: pointer capture, drag deltas, the wheel; a swipe between views over a scrolling list |
-| [live-stream-views.md](live-stream-views.md) | LIVESTRM | views that capture a live stream (GMCP, socket output, tailed logs) in memory: buffers, caps, listeners |
+| [pointer-interaction.md](pointer-interaction.md) | POINTER | a surface that pans, zooms or drags (map, canvas, floating window) with clickable children: pointer capture, drag deltas, the wheel; a swipe between views over a scrolling list; a gesture that cancels a list drag |
+| [live-stream-views.md](live-stream-views.md) | LIVESTRM | views that capture a live stream (GMCP, socket output, tailed logs) in memory: buffers, caps, listeners, saved scroll places in a capped list |
 | [work-item-folders.md](work-item-folders.md) | WORKITEM | moving, renaming, closing or signing off plans and work-item folders; closed-incomplete; marking a plan COMPLETE |
 | [public-page-seo.md](public-page-seo.md) | SEO | public Razor views and search engines: titles, meta descriptions, generated page text, sitemaps, per-entity pages |
 | [command-templates.md](command-templates.md) | CMDTPL | stored command templates with placeholders (`{name}`, `<potion>`) filled in when sent to the game: autopilot buff, fight, in-combat and initiation commands, aliases |
