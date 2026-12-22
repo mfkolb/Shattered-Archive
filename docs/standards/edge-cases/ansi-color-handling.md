@@ -1,7 +1,7 @@
 ---
 topic: "ANSI escape sequences and DSL {X colour codes: parsing, storing, converting"
 prefix: ANSI
-applies-when: "ANSI, SGR, escape sequence, OSC, BEL, bell character, colour codes, DSL {R codes, dslToAnsi, whoisic description, log viewer, colour conversion"
+applies-when: "ANSI, SGR, escape sequence, OSC, BEL, bell character, colour codes, DSL {R codes, dslToAnsi, whoisic description, log viewer, colour conversion, UI colours from the ANSI or game palette, channel or identity colours, tab, badge or chip colour, contrast"
 ---
 
 ### ANSI-01 Colour conversion garbles wrapped or non-normalised sequences, or loses the original

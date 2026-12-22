@@ -1,7 +1,7 @@
 ---
 topic: "Opening, dropping, replacing and reopening a live connection, and the state tied to it"
 prefix: CONNLIFE
-applies-when: "WebSocket, TCP socket, connect, disconnect, reconnect, replaced socket, close event, connection state, session state, anything gated on being connected"
+applies-when: "WebSocket, TCP socket, connect, disconnect, reconnect, replaced socket, close event, connection state, session state, anything gated on being connected, login menu, character in game, sending commands for the user (chat, composer, scripts, buttons) before play"
 ---
 
 ### CONNLIFE-01 A late event from a replaced socket is taken for the current connection's

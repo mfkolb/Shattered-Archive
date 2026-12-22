@@ -1,7 +1,7 @@
 ---
 topic: "Stored command templates with placeholders that are filled in when the command is sent to the game"
 prefix: CMDTPL
-applies-when: "command template, placeholder, {name}, <potion>, kill {name}, cast '<spell>' {name}, autopilot buff or fight command, alias or macro text sent to the game, send-command, initiation command"
+applies-when: "command template, placeholder, {name}, <potion>, kill {name}, cast '<spell>' {name}, autopilot buff or fight command, alias or macro text sent to the game, send-command, initiation command, chat message or free text wrapped in a game command (channel, note, tell), app-sent command, hiding the reply or echo of an app-sent command"
 ---
 
 ### CMDTPL-01 A stored command template is expanded on one send path only
