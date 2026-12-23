@@ -243,6 +243,14 @@ State on exit: done, ready for the owner's sign-off on a phone build.
   `INDEX_RESTORE_TRIES` (8), and until the player scrolls (or jumps to the newest lines) the place is the row the restore went to
   (`restoredAnchorRef`), because a report before the restore landed named the oldest rows and a quick pass saved the wrong row. Five tests added
   in `ChatScreen-test.tsx`, the E4 test updated; `docs/features/chat.md` and `app/(tabs)/.annotated` updated. No contract changed.
+- **A7 (2026-12-22, after the owner's recording of All still jumping; approved by the owner the same day).** Original: restore with `scrollToIndex`
+  and an estimate for rows not rendered yet (E3, E4, A6). Found: a new list draws its oldest rows first and climbs to the bottom in view of the
+  player, and the A6 retries stop rows away. Changed: every row's height is set by `chatRowHeight` (`components/chat/ChatRow.tsx`, outside the
+  Edit map) and given to the list as `getItemLayout`; the list opens at the saved row with `initialScrollIndex` and is placed exactly on its first
+  content-size event. `ScrollPlace` is now `{ atBottom, anchorId?, within? }`; `scrollRestoreTarget`, the viewability callback (E5) and the retries
+  are gone, so E3, E4 and E5 no longer apply. New edge cases, each with a test: rotation, both font sizes and the timestamps setting keep the row;
+  a list that fits the screen; a place too close to the end for a taller screen. The After diagram in `docs/features/chat.md` shows this version.
+  Wider impact: `ChatRow` is also used by the settings preview, which gets the same fixed heights.
 
 ## Progress log
 
@@ -255,9 +263,12 @@ State on exit: done, ready for the owner's sign-off on a phone build.
 - 2026-12-22 Owner checked the swipe case on the phone (Chaos release build 1.0.0-g4a3f036-dirty, the working tree with this fix): each tab keeps its place. Signed off by the user on 2026-12-22.
 - 2026-12-22 Code review: two restore bugs fixed (A6), 5 tests added, full suite 3884 passed.
 - 2026-12-22 packaged for PR on 2026-12-22 (`.pr/2026-12-21_mobile-chat-remember-scroll-per-tab/`).
+- 2026-12-22 Owner's recording showed All still jumping; A7 built on `fix/chat-tab-place-and-followups` with exact row heights; 4430 tests pass; not yet checked on the phone.
+- 2026-12-23 Owner checked A7 on the phone (Chaos release `1.0.0-gb9b2781-dirty`): the tabs keep their place.
 
 ## Plan sign-off
 - [x] (2026-12-22) Every phase above is ticked (work, sign-off and heading boxes)
 - [x] (2026-12-22) `node scripts/check-doc-impact.mjs <item folder>` reports 0 unresolved
 - [x] (2026-12-22) The After diagrams are in the developer doc(s) (`docs/features/chat.md`) and match the built behaviour
 - [x] Owner sign-off recorded: Signed off by the user on 2026-12-22
+- [x] (2026-12-23) Owner's phone check of A7: the tabs keep their place

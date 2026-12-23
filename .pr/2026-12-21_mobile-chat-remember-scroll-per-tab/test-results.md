@@ -152,3 +152,18 @@ Results: typecheck OK · lint 0 errors (18 warnings, all existing mock-import li
 Tests added/updated: `ChatScreen-test.tsx`: E4 now asserts 8 tries then only the estimate; new: a pass straight through after a report from the top of the fresh list, a pass before any restore or report, a dropped row on a pass (E1), scrolling after a restore lets the list name the row, Jump to Latest drops the restored row.
 Proven by switching off: the held anchor off fails 3 tests; one retry instead of 8 fails the E4 test.
 Docs: `docs/features/chat.md` (restore paragraph and workflow diagram), `app/(tabs)/.annotated`.
+
+## Exact row heights, A7 (2026-12-22)
+Branch `fix/chat-tab-place-and-followups`, from `dsl-client/`.
+Commands: `pnpm exec tsc --noEmit -p .` · `pnpm lint` · `pnpm test --runInBand --shard=n/4 --coverage` (n = 1 to 4, in parallel)
+Results: typecheck OK · lint 0 errors, 403 warnings (none in the changed source files) · tests 4430 passed (one added after the full run), 3 skipped, 267 suites. `WorldMapScreen-test.tsx`
+"shows a spinner, then the areas" hit its 5-second limit in the parallel run; the file alone passes 80/80.
+Coverage: `chat-scroll-place.ts` 31/31 statements, 20/20 branches · `ChatRow.tsx` 108/108, 75/76 · `chat.tsx` 279/280, 128/130 · `chat-view-store.ts` 118/118, 83/84.
+Tests added/updated: `ChatScreenPlaces-test.tsx` (new, 37), `ChatRow-test.tsx` (row height), `chat-scroll-place-test.ts` (rewritten), `chat-view-store-test.ts`;
+the scroll-place tests of `ChatScreen-test.tsx` are replaced by the new file.
+Proven against the old code: with the four source files of b9b2781 put back, 26 of the first 36 fail; All shows rows 0-13, 14-28, 34-49 and so on.
+Correction to the A6 block above: the retries did not bring the list to the saved row; the test only counted the requests.
+Docs: `docs/features/chat.md` (scroll place, workflow diagram, tests), `.annotated` in `app/(tabs)`, `components/chat`, `features/chat`, `components/__tests__`.
+Build: Chaos release, arm64 only, succeeds (`1.0.0-gb9b2781-dirty`) and is installed on the owner's phone.
+Phone: the owner confirmed on 2026-12-23, with that build, that the chat tabs keep their place.
+Skipped verification: no emulator check (A2).

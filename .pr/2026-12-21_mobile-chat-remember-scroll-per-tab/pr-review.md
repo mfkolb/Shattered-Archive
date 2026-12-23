@@ -2,6 +2,11 @@
 Item: 2026-12-21_mobile-chat-remember-scroll-per-tab · Repo: `ShatteredArchive-Mobile-Apps` · Base: `origin/release/develop` (this repo's
 equivalent of `release/dev`) · Branch: `feature/responsive-channel-chat` @ 4a3f036 (work uncommitted) · Reviewed: 2026-12-22 · Verdict: READY
 
+**Superseded in part (2026-12-22, A7).** This review covers the version before the owner's recording of All still jumping. Restoring by
+`scrollToIndex` with retries, which it calls proven, did not work: its tests only checked that the scroll was requested. The scroll code has been
+replaced (`tech-plan.md` A7, `summary.md`); the owner confirmed the new version on the phone on 2026-12-23. The checks below were not repeated as
+a review for A7: its own results are in `test-results.md`.
+
 The code, tests and documentation pass every check. What is left is packaging: which uncommitted files go into the commit (F1 to F3), decided by
 the owner in `/pr-package`.
 
